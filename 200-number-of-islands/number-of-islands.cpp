@@ -1,11 +1,11 @@
 class Solution {
 private:
-    void bfs(vector<vector<char>>& grid, vector<vector<int>>& visited, int row,
+    void bfs(vector<vector<char>>& grid, set<pair<int, int>>& visited, int row,
              int col, int m, int n) {
         if (grid.size() == 0)
             return;
         queue<pair<int, int>> q;
-        visited[row][col] = 1;
+        visited.insert({row, col});
         q.push({row, col});
         while (!q.empty()) {
             int r = q.front().first;
@@ -20,8 +20,8 @@ private:
                 int newCol = dr.second + c;
                 if (newCol >= 0 && newRow >= 0 && newCol < m && newRow < n &&
                     grid[newRow][newCol] == '1' &&
-                    visited[newRow][newCol] == 0) {
-                    visited[newRow][newCol] = 1;
+                    visited.find({newRow, newCol}) == visited.end()) {
+                    visited.insert({newRow, newCol});
                     q.push({newRow, newCol});
                 }
             }
@@ -33,13 +33,14 @@ public:
         int n = grid.size();
         int m = grid[0].size();
 
-        vector<vector<int>> visited(n, vector<int>(m, 0));
+        set<pair<int, int>> visited;
 
         int cnt = 0;
 
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
-                if (grid[i][j] == '1' && visited[i][j] == 0) {
+                if (grid[i][j] == '1' &&
+                    visited.find({i, j}) == visited.end()) {
                     bfs(grid, visited, i, j, m, n);
                     cnt++;
                 }
