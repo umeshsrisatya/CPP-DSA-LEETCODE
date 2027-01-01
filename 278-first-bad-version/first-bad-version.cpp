@@ -14,7 +14,7 @@ public:
                 if(isBadVersion(end) == false){
                     return mid;
                 }
-            } else if (midi == false) {
+            } else {
                 start = mid + 1;
             }
         }
