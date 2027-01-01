@@ -4,14 +4,9 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        // int mid = n/2;
-        // if(isBadVersion(mid))
         int start = 1;
         int end = n;
         while (start <= end) {
-            if (start == end) {
-                return start;
-            }
             int mid = start + ((end - start) / 2);
             bool midi = isBadVersion(mid);
             if (midi == true) {
